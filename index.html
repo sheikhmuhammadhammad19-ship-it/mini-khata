@@ -1,8 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Mini Khata</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Khata</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --card: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5f6b76;
+      --line: #d9d2c3;
+      --accent: #1f6f54;
+      --accent-dark: #175441;
+      --message-bg: #eef4f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 48px; }
+    header { margin-bottom: 20px; }
+    h1 { margin: 0 0 4px; font-size: clamp(1.75rem, 4vw, 2.25rem); }
+    header p { margin: 0; color: var(--muted); }
+    h2 { margin: 0 0 14px; font-size: 1.15rem; }
+    .message {
+      min-height: 48px;
+      margin: 0 0 20px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--message-bg);
+    }
+    .message.error {
+      border-color: #c76a5a;
+      background: #fbebe7;
+      color: #7a2c20;
+    }
+    .message.success {
+      border-color: #8fbea9;
+      background: #e7f4ed;
+      color: #1b5a43;
+    }
+    .forms {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      box-shadow: 0 1px 2px rgba(31, 41, 51, 0.05);
+    }
+    .form { display: grid; gap: 12px; }
+    .field { display: grid; gap: 5px; }
+    label { font-size: 0.9rem; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #bdb5a5;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+    input:focus {
+      outline: 2px solid rgba(31, 111, 84, 0.3);
+      border-color: var(--accent);
+    }
+    button {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-dark); }
+    button:focus-visible { outline: 3px solid rgba(31, 111, 84, 0.35); outline-offset: 2px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    th:last-child, td:last-child { text-align: right; }
+    tbody tr:last-child td { border-bottom: 0; }
+    td.empty { color: var(--muted); text-align: center; padding: 20px 12px; }
+    @media (max-width: 600px) {
+      main { padding-top: 18px; }
+      .card { padding: 15px; }
+    }
+  </style>
+</head>
 <body>
-  <h1>Mini Khata</h1>
-  <p>Not built yet. Write the specs first.</p>
+  <main>
+    <header>
+      <h1>Mini Khata</h1>
+      <p>Track who owes you and how much.</p>
+    </header>
+
+    <p id="message" class="message" role="status" aria-live="polite">Messages will appear here.</p>
+
+    <section class="forms" aria-label="Khata actions">
+      <div class="card">
+        <h2>Add customer</h2>
+        <form id="customer-form" class="form" novalidate>
+          <div class="field">
+            <label for="customer-name">Name</label>
+            <input id="customer-name" name="name" type="text" autocomplete="name" placeholder="e.g. Ahmed">
+          </div>
+          <div class="field">
+            <label for="customer-phone">Phone number</label>
+            <input id="customer-phone" name="phone" type="text" inputmode="tel" placeholder="e.g. 0300-1">
+          </div>
+          <div class="field">
+            <label for="customer-limit">Udhaar limit (Rs)</label>
+            <input id="customer-limit" name="limit" type="number" step="1" inputmode="numeric" placeholder="e.g. 5000">
+          </div>
+          <button type="submit">Add customer</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Add udhaar</h2>
+        <form id="udhaar-form" class="form" novalidate>
+          <div class="field">
+            <label for="udhaar-phone">Customer phone number</label>
+            <input id="udhaar-phone" name="phone" type="text" inputmode="tel" placeholder="e.g. 0300-1">
+          </div>
+          <div class="field">
+            <label for="udhaar-amount">Amount (Rs)</label>
+            <input id="udhaar-amount" name="amount" type="number" step="1" inputmode="numeric" placeholder="Whole rupees">
+          </div>
+          <div class="field">
+            <label for="udhaar-date">Date</label>
+            <input id="udhaar-date" name="date" type="date">
+          </div>
+          <button type="submit">Add udhaar</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Receive payment</h2>
+        <form id="payment-form" class="form" novalidate>
+          <div class="field">
+            <label for="payment-phone">Customer phone number</label>
+            <input id="payment-phone" name="phone" type="text" inputmode="tel" placeholder="e.g. 0300-1">
+          </div>
+          <div class="field">
+            <label for="payment-amount">Amount (Rs)</label>
+            <input id="payment-amount" name="amount" type="number" step="1" inputmode="numeric" placeholder="Whole rupees">
+          </div>
+          <div class="field">
+            <label for="payment-date">Date</label>
+            <input id="payment-date" name="date" type="date">
+          </div>
+          <button type="submit">Receive payment</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="customers-heading">
+      <h2 id="customers-heading">Customers and balances</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Phone</th>
+              <th scope="col">Limit (Rs)</th>
+              <th scope="col">Balance (Rs)</th>
+            </tr>
+          </thead>
+          <tbody id="customer-list">
+            <tr><td class="empty" colspan="4">No customers yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>
